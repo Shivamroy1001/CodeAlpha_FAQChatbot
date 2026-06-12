@@ -1,0 +1,32 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+questions = [
+    "What is AI?",
+    "What is Python?",
+    "What is Machine Learning?",
+    "What is Data Science?"
+]
+
+answers = [
+    "AI means Artificial Intelligence.",
+    "Python is a programming language.",
+    "Machine Learning is a branch of AI.",
+    "Data Science is the study of data."
+]
+
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(questions)
+
+while True:
+    query = input("You: ")
+
+    if query.lower() == "exit":
+        break
+
+    query_vec = vectorizer.transform([query])
+    similarity = cosine_similarity(query_vec, X)
+
+    index = similarity.argmax()
+
+    print("Bot:", answers[index])
